@@ -90,7 +90,7 @@ export default function PlaidLink({ onSuccess, onError }) {
       type="button"
       onClick={handleClick}
       disabled={loading || status === 'done'}
-      className="text-sm text-gray-600 underline hover:text-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
+      className="text-sm font-medium text-[#2B85B1] dark:text-[#4ca5d9] underline hover:text-[#1e5a7a] dark:hover:text-[#2B85B1] disabled:opacity-50 disabled:cursor-not-allowed transition"
     >
       {buttonLabel}
     </button>

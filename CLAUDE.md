@@ -19,7 +19,7 @@ Lucas defines what to build and how it should look/feel. Claude implements featu
 
 - **Frontend**: Next.js 16 (App Router), React 19, Tailwind CSS 4
 - **Backend**: Next.js API routes (Node.js), Plaid API, 
-- **Styling**: Tailwind CSS with CSS variable-based theming, dark mode support
+- **Styling**: Tailwind CSS with CSS variable-based theming, dark mode support. #2B85B1 and #E6AB6B often as primary and secondary colors. #771851 for accents and #D5DFF1 for background.
 
 ### Key Directories
 

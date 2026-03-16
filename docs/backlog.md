@@ -51,26 +51,26 @@
 
 | Status | Story | Size |
 |--------|-------|------|
-| 🔲 | As a user, I want to see a list of my connected institutions on the dashboard so that I know what accounts are linked. | M |
-| 🔲 | As a user, I want to disconnect a linked institution from the UI so that I can revoke Financy's access without re-linking. | S |
-| 🔲 | As a user, I want the "Connect Bank Account" button to show account information after connecting so that I have clear feedback the action succeeded. | S |
-| 🔲 | [Template] Component: {component name} — {purpose and user need} | ? |
+| ✅ | As a user, I want a structured UI experience I will use #2B85B1 and #E6AB6B often as primary and secondary colors. #771851 for accents and #D5DFF1 for backgrounds. Use its inverse for dark mode. Ensure button colors follow UX patterns using your discretion based on the color palette. Give the site a modern, inviting and sleek feel. | M |
+| ✅ | As a user, I want an expandable sidebar drawer for my menu with, institution information, and settings. Move the institution information out of settings, add a plus button to add institutions. Change its flow so that the button click will trigger plaid, rather than needing another click in the current user flow. The top should be Financy with a temporary icon. The menu should be triggered based on best ux practices. | M |
+| ✅ | As a user, I want a streamlined settings flow so I can easily customize my preferences. There should be a dark mode toggle for now | M |
+| ✅ | As a user, I want the "Connect Bank Account" button to show account information after connecting so that I have clear feedback the action succeeded. | S |
 
 ---
 
 ## Epic: Dashboard & Widgets
 
-> Draggable layout is already built. Stories here focus on wiring real Plaid data into widgets.
+> Draggable layout redesigned with edit mode, 3×3 grid, real Plaid data, and layout persistence.
 
 | Status | Story | Size |
 |--------|-------|------|
-| ✅ | As a user, I want a draggable dashboard so that I can arrange widgets to my preference. | L |
-| 🔲 | As a user, I want widget positions to persist across sessions so that my layout is remembered. | M |
-| 🔲 | As a user, I want a Net Worth widget showing total assets and liabilities from my linked accounts. | M |
-| 🔲 | As a user, I want a Recent Transactions widget showing my latest activity across all accounts. | M |
-| 🔲 | As a user, I want a Spending by Category widget so that I can see where my money is going. | M |
-| 🔲 | As a user, I want a Balances widget showing current balance per account. | S |
-| 🔲 | As a user, I want a Cash Flow widget showing income vs. spending over a selected period. | L |
+| ✅ | As a user, I want a draggable components of fixed sizes. Implement for desktop view for now, leave it open for mobile and tablet. Components take up one or two of the 3x3 virtual grid on the screen, and size 2 components can be vertical or horizontal. See below for initial widgets to add. | L |
+| ✅ | As a user, I want widget positions to persist across sessions so that my layout is remembered in the database. This will go into the refactoring work for DraggableComponent. | M |
+| ✅ | As a user, I want a Net Worth widget showing total assets and liabilities from my linked accounts. Size 2 component. | M |
+| ✅ | As a user, I want a Recent Transactions widget showing my latest activity across all accounts. Size 1 component. | M |
+| ✅ | As a user, I want a Spending by Category widget so that I can see where my money is going. Size 2 component. | M |
+| ✅ | As a user, I want a Balances widget showing current balance per account. Size 1 component. | S |
+| ✅ | As a user, I want a Cash Flow widget showing income vs. spending over a selected period. Size 1 component | L |
 
 ---
 
@@ -96,6 +96,19 @@
 | 🔲 | As a user, I want to ask questions about my dashboard in plain English so that I can understand my financial picture without being a finance expert. | L |
 | 🔲 | As a user, I want AI-generated insights surfaced on my dashboard (e.g. "You spent 30% more on dining this month") so that I notice trends without digging. | L |
 | 🔲 | As a user, I want the AI to explain financial terms and concepts in context so that I can improve my financial literacy. | M |
+
+---
+
+## Pre-Production
+
+> Security, performance, and data reliability hardening before moving from sandbox to production environment.
+
+| Status | Story | Size |
+|--------|-------|------|
+| 🔲 | As an engineer, I want Plaid access tokens encrypted at rest with AES-256-GCM so that credentials are protected if the database is compromised. | M |
+| 🔲 | As an engineer, I want transaction sync cursors persisted to the database so that incremental syncs work correctly across multiple requests and sessions. | M |
+| 🔲 | As an engineer, I want client-side caching of account/balance data with cache invalidation so that we reduce Plaid API calls and improve dashboard performance. | M |
+| 🔲 | As a user, I want multi-user authentication support so that I can safely invite family or share accounts without exposing other users' data. | L |
 
 ---
 

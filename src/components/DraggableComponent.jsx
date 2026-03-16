@@ -118,7 +118,7 @@ const DraggableComponent = ({ children, widgetId, dim = { x: 1, y: 1}, initialGr
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
-      className="text-black bg-white p-4 rounded-lg shadow-md min-w-[200px]"
+      className="p-4 rounded-lg shadow-md min-w-[200px]"
     >
       {children}
     </div>
