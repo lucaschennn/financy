@@ -5,6 +5,7 @@ import { useSession, signOut } from 'next-auth/react';
 import DraggableComponent from '@/components/DraggableComponent';
 import FileUploadModal from '@/components/FileUploadModal';
 import DocumentModal from '@/components/DocumentModal';
+import SettingsModal from '@/components/SettingsModal';
 import { uploadDocumentsService } from '@/lib/uploadDocumentsService';
 
 export const WIDGET_GRID_DIM = { x: 3, y: 3 };
@@ -21,12 +22,21 @@ export default function Home() {
   const { data: session } = useSession();
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [documentModalOpen, setDocumentModalOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <main className="relative min-h-screen bg-gray-100 p-8">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-baseline gap-4">
           <h1 className="text-3xl font-bold">Dashboard</h1>
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            className="m-0 text-sm text-gray-600 underline hover:text-gray-800"
+          >
+            Settings
+          </button>
+          {/* DEPRECATED: document upload buttons — remove once Plaid widgets are live */}
           <button
             type="button"
             onClick={() => setUploadModalOpen(true)}
@@ -94,7 +104,11 @@ export default function Home() {
       <DocumentModal
         isOpen={documentModalOpen}
         onCloseProp={() => setDocumentModalOpen(false)}
-      /> 
+      />
+      <SettingsModal
+        isOpen={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+      />
     </main>
   );
 }

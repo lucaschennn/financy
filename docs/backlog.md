@@ -31,16 +31,30 @@
 
 ## Epic: Plaid Integration
 
-> Core data pipeline. Everything downstream depends on this being solid and read-only. This effort should ensure end-to-end works in a sandbox environment, and real financial data cannot be changed, only read if necessary. Prefer mocked data.
+> Core data pipeline. Everything downstream depends on this being solid and read-only. This effort should ensure end-to-end works in a sandbox environment, and real financial data cannot be changed, only read if necessary. Prefer mocked data. \
+> Tech debt: Sandbox-first implementation. `PLAID_ENV` in `.env.local` controls environment. Access tokens stored plaintext in sandbox; encrypt with AES-256-GCM before production.
 
 | Status | Story | Size |
 |--------|-------|------|
-| 🔲 | As a user, I want to connect my bank account via Plaid Link so that Financy can read my financial data. | L |
-| 🔲 | As a user, I want my Plaid access token stored securely server-side so that my credentials are never exposed. | M |
-| 🔲 | As a user, I want to see my connected accounts (checking, savings, credit) so that I know what's linked. | M |
-| 🔲 | As a user, I want my transactions fetched from Plaid so that the dashboard shows real data. | M |
-| 🔲 | As a user, I want to refresh my Plaid data on demand so that I see up-to-date balances and transactions. | S |
-| 🔲 | As a user, I want to disconnect a linked institution so that I can revoke Financy's access. | S |
+| ✅ | As a user, I want to connect my bank accounts, brokerage accounts, credit cards, via Plaid Link so that Financy can read my financial data. | L |
+| ✅ | As a user, I want my Plaid access token stored securely server-side so that my credentials are never exposed. | M |
+| ✅ | As a user, I want to see my connected accounts (checking, savings, credit) so that I know what's linked. | M |
+| ✅ | As a user, I want my transactions fetched from Plaid so that the dashboard shows real data. | M |
+| ✅ | As a user, I want to refresh my Plaid data on demand so that I see up-to-date balances and transactions. | S |
+| ✅ | As a user, I want to disconnect a linked institution so that I can revoke Financy's access. | S |
+
+---
+
+## Epic: UI & Components
+
+> Plaid integration UI: display connected accounts, manage disconnections, improve connect flow feedback.
+
+| Status | Story | Size |
+|--------|-------|------|
+| 🔲 | As a user, I want to see a list of my connected institutions on the dashboard so that I know what accounts are linked. | M |
+| 🔲 | As a user, I want to disconnect a linked institution from the UI so that I can revoke Financy's access without re-linking. | S |
+| 🔲 | As a user, I want the "Connect Bank Account" button to show account information after connecting so that I have clear feedback the action succeeded. | S |
+| 🔲 | [Template] Component: {component name} — {purpose and user need} | ? |
 
 ---
 
